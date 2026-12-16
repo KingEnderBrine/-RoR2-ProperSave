@@ -1,3 +1,6 @@
+**3.1.5**
+* Minor fix when using `set_scene` command from `DebugToolkit` on a first stage after starting the game, thanks `Phreel`.
+
 **3.1.4**
 * Added more error handling when loading a minion.
 

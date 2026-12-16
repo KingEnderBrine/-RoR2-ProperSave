@@ -129,9 +129,10 @@ namespace ProperSave.SaveData
             instance.RecalculateDifficultyCoefficent();
 
             instance.nextStageScene = SceneCatalog.GetSceneDefFromSceneName(nextSceneName);
-            if (stageClearCount == stageClearCountAtLoopStart)
+            var previousStageDef = SceneCatalog.GetSceneDefFromSceneName(previousSceneName);
+            if (instance.ShouldBeginLoop(previousStageDef))
             {
-                instance.OnLoopBeginServer(SceneCatalog.GetSceneDefFromSceneName(previousSceneName));
+                instance.OnLoopBeginServer(previousStageDef);
             }
             //Stage rng is normally generated earlier, but when scene is changed GenerateLoopRNG is executed before GenerateStageRNG,
             //hoping that no one will want to use stage rng in onLoopBeginServer event

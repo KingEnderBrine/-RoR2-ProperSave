@@ -21,7 +21,8 @@ namespace ProperSave.SaveData.Runs
                 waveIndex = run.waveIndex,
                 waveRng = RngData.Create(run.waveRng),
                 enemyItemRng = RngData.Create(run.enemyItemRng),
-                safeWardRng = Saving.PreStageInfiniteTowerSafeWardRng,
+                // Same fallback as RunData.runRng when the stage was reached without Run.AdvanceStage
+                safeWardRng = Saving.PreStageInfiniteTowerSafeWardRng ?? RngData.Create(run.safeWardRng),
                 enemyItemPatternIndex = run.enemyItemPatternIndex,
                 enemyInventory = InventoryData.Create(run.enemyInventory),
             };

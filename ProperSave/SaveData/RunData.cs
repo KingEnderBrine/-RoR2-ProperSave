@@ -57,7 +57,9 @@ namespace ProperSave.SaveData
             data.loopClearCount = run._loopClearCount;
             data.sceneName = SceneManager.GetActiveScene().name;
             data.nextSceneName = run.nextStageScene.cachedName;
-            data.previousSceneName = Saving.PreStageSceneName;
+            // Pre-stage data is recorded in Run.AdvanceStage; a stage reached without it (DebugToolkit's set_scene on stage 1)
+            // leaves it null and the save fails. Fall back to the current stage: the reload rolls a different layout, but there's a save.
+            data.previousSceneName = Saving.PreStageSceneName ?? data.sceneName;
 
             data.shopPortalCount = run.shopPortalCount;
             data.prestigeArtifactMountainValue = run.prestiegeArtifactMountainValue;
@@ -67,7 +69,7 @@ namespace ProperSave.SaveData
             data.droneMask = DroneMaskData.Create(run.availableDrones);
             data.keyItemMaskData = KeyItemMaskData.Create(run.availableKeyItems);
 
-            data.runRng = Saving.PreStageRng;
+            data.runRng = Saving.PreStageRng ?? RunRngData.Create(run);
 
             data.eventFlags = run.eventFlags.ToArray();
 
